@@ -13,43 +13,55 @@
   </header>
   <p id="asof" class="muted"></p>
 
-  <section class="kpi-grid" aria-label="핵심 KPI">
-    <article class="card"><h2>통장 실입금</h2><p id="kpi-bank" class="big">-</p><p class="muted">출금·정산 완료분만</p></article>
-    <article class="card"><h2>실제 지출</h2><p id="kpi-expense" class="big neg">-</p><p class="muted">이번 달</p></article>
-    <article class="card"><h2>미정산 현금성</h2><p id="kpi-cash" class="big">-</p><p class="muted">원 단위 앱 잔액 합</p></article>
-    <article class="card"><h2>포인트</h2><p id="kpi-points" class="big">-</p><p class="muted">P 단위 합 (캐시와 분리)</p></article>
-  </section>
+  <nav class="tabs main-tabs" role="tablist" aria-label="채널 탭">
+    <button type="button" data-main-tab="ssalmeok" class="tab active" role="tab" aria-selected="true">쌀먹</button>
+    <button type="button" data-main-tab="youtube" class="tab" role="tab" aria-selected="false">유튜브</button>
+    <button type="button" data-main-tab="smartstore" class="tab" role="tab" aria-selected="false">스마트스토어</button>
+  </nav>
 
-  <section class="card">
-    <div class="row"><h2>최근 7일 적립</h2>
-      <div class="tabs" role="tablist" aria-label="차트 단위">
-        <button type="button" data-chart="cash" class="tab active">현금성(원)</button>
-        <button type="button" data-chart="points" class="tab">포인트(P)</button>
+  <section id="panel-ssalmeok" class="panel" role="tabpanel" aria-label="쌀먹">
+    <section class="kpi-grid" aria-label="쌀먹 핵심 KPI">
+      <article class="card"><h2>통장 실입금</h2><p id="kpi-bank" class="big">-</p><p class="muted">출금·정산 완료분만</p></article>
+      <article class="card"><h2>쌀먹 지출</h2><p id="kpi-expense" class="big neg">-</p><p class="muted">채널 외 지출만 · 유튜브·스마트스토어 제외</p></article>
+      <article class="card"><h2>미정산 현금성</h2><p id="kpi-cash" class="big">-</p><p class="muted">원 단위 앱 잔액 합</p></article>
+      <article class="card"><h2>포인트</h2><p id="kpi-points" class="big">-</p><p class="muted">P 단위 합 (캐시와 분리)</p></article>
+    </section>
+
+    <section class="card">
+      <div class="row"><h2>최근 7일 적립</h2>
+        <div class="tabs" role="tablist" aria-label="차트 단위">
+          <button type="button" data-chart="cash" class="tab active">현금성(원)</button>
+          <button type="button" data-chart="points" class="tab">포인트(P)</button>
+        </div>
       </div>
-    </div>
-    <div id="chart" class="chart" aria-label="7일 막대 차트"></div>
-    <p class="muted">일별 적립은 누적 잔액에 이미 포함 — 더하지 마세요.</p>
+      <div id="chart" class="chart" aria-label="7일 막대 차트"></div>
+      <p class="muted">일별 적립은 누적 잔액에 이미 포함 — 더하지 마세요.</p>
+    </section>
+
+    <section class="card">
+      <div class="tabs" role="tablist" aria-label="단위별 잔액">
+        <button type="button" data-tab="cash" class="tab active">현금성(원)</button>
+        <button type="button" data-tab="points" class="tab">포인트(P)</button>
+        <button type="button" data-tab="cache" class="tab">캐시·금</button>
+      </div>
+      <ul id="items" class="items"></ul>
+      <p id="items-total" class="total"></p>
+    </section>
+
+    <section class="card">
+      <h2>뮤즈 담당 6개</h2>
+      <ul id="muse-items" class="items"></ul>
+    </section>
   </section>
 
-  <section class="card">
-    <div class="tabs" role="tablist" aria-label="단위별 잔액">
-      <button type="button" data-tab="cash" class="tab active">현금성(원)</button>
-      <button type="button" data-tab="points" class="tab">포인트(P)</button>
-      <button type="button" data-tab="cache" class="tab">캐시·금</button>
-    </div>
-    <ul id="items" class="items"></ul>
-    <p id="items-total" class="total"></p>
+  <section id="panel-youtube" class="panel" role="tabpanel" aria-label="유튜브" hidden>
+    <div id="channel-youtube"></div>
+    <p class="muted">유튜브 수입·지출은 쌀먹 KPI와 합산하지 않습니다.</p>
   </section>
 
-  <section class="card">
-    <h2>채널별 수입·지출</h2>
-    <div id="channels"></div>
-    <p class="muted">채널 지출은 위 실제 지출 KPI에 합산됩니다. 금액 미확인 항목은 합산에서 제외됩니다.</p>
-  </section>
-
-  <section class="card">
-    <h2>뮤즈 담당 6개</h2>
-    <ul id="muse-items" class="items"></ul>
+  <section id="panel-smartstore" class="panel" role="tabpanel" aria-label="스마트스토어" hidden>
+    <div id="channel-smartstore"></div>
+    <p class="muted">스마트스토어 매출·지출은 쌀먹 KPI와 합산하지 않습니다.</p>
   </section>
 
   <p id="source" class="muted"></p>
