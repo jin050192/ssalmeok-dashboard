@@ -15,7 +15,8 @@
 2. 연필(Edit) 버튼을 눌러 값을 수정한다.
    - `asOf`: 기준 시각 문구
    - `bankDeposit`: 통장 실입금 합계(원)
-   - `expense`: 지출 합계(원, 음수)
+   - `expense`: 채널 외 지출 합계(원, 음수). 유튜브·스마트스토어 지출은 아래 `channels`에 넣으면 실제 지출 KPI에 자동 합산된다
+   - `channels`: 채널별 수입·지출 (유튜브, 스마트스토어 등) — `name`, `status`(상태 문구), `metrics`(구독자·조회수·판매 건수 등 지표), `incomeItems`(수입 항목, 양수), `expenseItems`(지출 항목, 음수). 항목 구조는 `name`/`amount`/`date`/`note`이며, 금액을 모르는 지출은 `"amount": null`로 두면 화면에 "금액 미확인"으로 표시되고 합계에서 제외된다
    - `cashItems`: 현금성 항목 목록 — `name`(이름), `amount`(금액), `date`, `owner`(담당), `note`(메모)
    - `pointItems`: 포인트 항목 목록 — 구조는 `cashItems`와 같고, 대략값이면 `"approx": true` 추가
    - `cacheItems`: 캐시·금 항목 목록 — `unit`에 단위(캐시, g 등) 지정

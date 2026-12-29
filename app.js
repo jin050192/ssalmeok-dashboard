@@ -15,22 +15,53 @@ async function load() {
 }
 
 function sum(items) { return items.reduce((a, i) => a + i.amount, 0); }
+// Channel expense items carry signed amounts (negative); amount:null means
+// "cost confirmed, amount unknown" and is excluded from every total.
+function channelExpense(ch) {
+  return (ch.expenseItems || []).reduce((a, i) => a + (i.amount || 0), 0);
+}
+function channelIncome(ch) {
+  return (ch.incomeItems || []).reduce((a, i) => a + (i.amount || 0), 0);
+}
+function totalExpense() {
+  return (DATA.expense || 0) + (DATA.channels || []).reduce((a, ch) => a + channelExpense(ch), 0);
+}
 
 function render() {
   $('#asof').textContent = '기준: ' + DATA.asOf;
   $('#source').textContent = '출처: ' + DATA.source;
   $('#kpi-bank').textContent = fmt(DATA.bankDeposit) + '원';
-  $('#kpi-expense').textContent = fmt(DATA.expense) + '원';
+  $('#kpi-expense').textContent = fmt(totalExpense()) + '원';
   $('#kpi-cash').textContent = fmt(sum(DATA.cashItems)) + '원';
   const pts = sum(DATA.pointItems);
   const approx = DATA.pointItems.some((i) => i.approx);
   $('#kpi-points').textContent = fmt(pts) + 'P' + (approx ? '+' : '');
   renderChart();
   renderItems();
+  renderChannels();
   const muse = [...DATA.cashItems, ...DATA.pointItems, ...DATA.cacheItems].filter((i) => i.museCore);
   $('#muse-items').innerHTML = muse.map((i) =>
     `<li><span>${i.name}<div class="item-sub">${i.date} · ${i.owner}</div></span>` +
     `<span class="item-amt">${i.approx ? '약 ' : ''}${fmt(i.amount)}${i.unit || (DATA.pointItems.includes(i) ? 'P' : '원')}</span></li>`).join('');
+}
+
+function renderChannels() {
+  const el = $('#channels');
+  if (!el) return;
+  el.innerHTML = (DATA.channels || []).map((ch) => {
+    const income = channelIncome(ch);
+    const expense = channelExpense(ch);
+    const metrics = (ch.metrics || []).map((m) =>
+      `${m.label} ${fmt(m.amount)}${m.unit || ''} (${m.date})`).join(' · ');
+    const rows = [...(ch.incomeItems || []), ...(ch.expenseItems || [])].map((i) =>
+      `<li><span>${i.name}<div class="item-sub">${i.date}${i.note ? ' · ' + i.note : ''}</div></span>` +
+      `<span class="item-amt${i.amount < 0 ? ' neg' : ''}">${i.amount == null ? '금액 미확인' : fmt(i.amount) + '원'}</span></li>`).join('');
+    return `<div class="channel"><div class="row"><h3>${ch.name}</h3>` +
+      `<span class="item-amt${income + expense < 0 ? ' neg' : ''}">순액 ${fmt(income + expense)}원</span></div>` +
+      `<p class="muted">${ch.status || ''}${metrics ? '<br>' + metrics : ''}</p>` +
+      `<p class="muted">수입 ${fmt(income)}원 · 지출 ${fmt(expense)}원</p>` +
+      `<ul class="items">${rows}</ul></div>`;
+  }).join('');
 }
 
 function renderChart() {

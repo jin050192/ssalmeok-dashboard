@@ -26,6 +26,9 @@ h2 { font-size: 1rem; margin: 0 0 8px; }
 .item-sub { color: #6b7280; font-size: .78rem; }
 .item-amt { font-weight: 700; white-space: nowrap; }
 .total { font-weight: 800; text-align: right; margin: 10px 0 0; }
+.channel { padding: 10px 0; border-bottom: 1px solid #f0f1f3; }
+.channel:last-child { border-bottom: 0; }
+.channel h3 { font-size: .95rem; margin: 0; }
 .login { padding-top: 18vh; }
 .login label { display: block; margin: 14px 0; }
 .login input { display: block; width: 100%; margin-top: 6px; padding: 12px; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 10px; }
