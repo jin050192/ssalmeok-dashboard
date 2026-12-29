@@ -77,7 +77,9 @@ function renderChannel(id, selector) {
   const net = income + expense;
   const metrics = (ch.metrics || []).map((m) =>
     `<article class="card"><h2>${m.label}</h2><p class="big">${m.amount == null ? '미집계' : fmt(m.amount) + (m.unit || '')}</p>` +
-    `<p class="muted">${m.date || '일자 미확인 · 미집계'}${m.note ? ' · ' + m.note : ''}</p></article>`).join('');
+    // A metric with a value but no date is 집계됨, just undated: say so
+    // instead of implying the number itself was never collected.
+    `<p class="muted">${m.date || (m.amount == null ? '미집계' : '집계일 미확인')}${m.note ? ' · ' + m.note : ''}</p></article>`).join('');
   const rows = [...(ch.incomeItems || []), ...(ch.expenseItems || [])].map((i) => {
     // amount:null + infoAmount = known price (e.g. subscription fee) but
     // payment itself unconfirmed: show as info only, never summed.
@@ -97,10 +99,16 @@ function renderChannel(id, selector) {
 }
 
 function renderChart() {
-  const vals = DATA.daily.map((d) => d[chartUnit]);
+  // daily values may be null (미집계): never pass them to fmt() or draw a
+  // zero-height bar that looks like a real 0. Show '미집계' in place of a bar.
+  const vals = DATA.daily.map((d) => d[chartUnit]).filter((v) => typeof v === 'number');
   const max = Math.max(...vals, 1);
   $('#chart').innerHTML = DATA.daily.map((d) => {
     const v = d[chartUnit];
+    if (typeof v !== 'number') {
+      return `<div class="bar-wrap"><div class="bar-val bar-missing">미집계</div>` +
+        `<div class="bar-slot" aria-hidden="true"></div><div class="bar-label">${d.date}</div></div>`;
+    }
     const h = Math.max(2, Math.round((v / max) * 120));
     return `<div class="bar-wrap"><div class="bar-val">${fmt(v)}</div>` +
       `<div class="bar" style="height:${h}px"></div><div class="bar-label">${d.date}</div></div>`;

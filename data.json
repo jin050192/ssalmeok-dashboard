@@ -223,14 +223,14 @@
           "amount": 3,
           "unit": "명",
           "date": null,
-          "note": "노션 대시보드 최신값 · 집계 일자 미확인"
+          "note": "노션 대시보드 최신값"
         },
         {
           "label": "EP.1 조회수",
           "amount": 241,
           "unit": "회",
           "date": null,
-          "note": "노션 대시보드 최신값 · 집계 일자 미확인"
+          "note": "노션 대시보드 최신값"
         }
       ],
       "incomeItems": [
