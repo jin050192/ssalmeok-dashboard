@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-29 17:00 KST",
+  "asOf": "2026-12-29 21:15 KST",
   "bankDeposit": 0,
   "cacheItems": [
     {
@@ -216,21 +216,28 @@
     {
       "id": "youtube",
       "name": "유튜브 · BEHIND KOREA",
-      "status": "EP.1 공개 · 수익 0원",
+      "status": "EP.1 공개 · 숏츠 #2 공개 · 수익 0원",
       "metrics": [
         {
           "label": "구독자",
           "amount": 3,
           "unit": "명",
-          "date": null,
-          "note": "노션 대시보드 최신값"
+          "date": "2026-12-29",
+          "note": "YouTube 확인"
         },
         {
           "label": "EP.1 조회수",
           "amount": 241,
           "unit": "회",
-          "date": null,
-          "note": "노션 대시보드 최신값"
+          "date": "2026-12-29",
+          "note": "YouTube 확인"
+        },
+        {
+          "label": "공개 숏츠",
+          "amount": 2,
+          "unit": "개",
+          "date": "2026-12-29",
+          "note": "12-28 #1 · 12-29 #2 관리비 편"
         }
       ],
       "incomeItems": [
