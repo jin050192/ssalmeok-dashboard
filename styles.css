@@ -42,5 +42,6 @@ h2 { font-size: 1rem; margin: 0 0 8px; }
 .ev-owner-other { background: #f3f4f6; color: #4b5563; }
 .ev-term { font-size: .78rem; color: #374151; text-align: right; max-width: 45%; }
 .panel[hidden] { display: none; }
+.card[hidden] { display: none; }
 .panel > .kpi-grid { margin: 12px 0; }
 @media (min-width: 640px) { .big { font-size: 1.8rem; } .main-tabs .tab { padding: 11px 8px; font-size: 1rem; } }

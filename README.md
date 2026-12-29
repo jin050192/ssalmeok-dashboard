@@ -23,7 +23,7 @@
    - `cashItems`: 현금성 항목 목록 — `name`(이름), `amount`(금액), `date`, `owner`(담당), `note`(메모)
    - `pointItems`: 포인트 항목 목록 — 구조는 `cashItems`와 같고, 대략값이면 `"approx": true` 추가
    - `cacheItems`: 캐시·금 항목 목록 — `unit`에 단위(캐시, g 등) 지정
-   - `events`: 이벤트·퀴즈 탭 데이터 — `updatedAt`(이벤트 기준 시각), `metrics`(2×2 요약 카드: `label`/`value`/`unit`/`note`), `breakdown`(현황 구성: `label`/`count`), `wins`(당첨 내역: `owner`/`title`/`org`/`prize`/`date`/`status`), `recent`(최근 응모: `date`/`org`/`type`/`prize`/`deadline`/`announce`), `waiting`(발표 대기: `upcoming[]`·`userCheck[]`). 공개 저장소이므로 이름·연락처·이메일·계정 식별자·댓글 원문은 넣지 않는다.
+   - `events`: 이벤트·퀴즈 탭 데이터 — `updatedAt`(이벤트 기준 시각), `metrics`(2×2 요약 카드: `label`/`value`/`unit`/`note`), `breakdown`(현황 구성: `label`/`count`), `wins`(당첨 내역: `owner`/`title`/`org`/`prize`/`date`/`status`), `recent`(최근 응모: `date`/`org`/`type`/`prize`/`deadline`/`announce`), `waiting`(발표 대기: `upcoming[]`·`userCheck[]`), `other`(미영피클 담당 별도 집계: `updatedAt`/`note`/`summary[]`/`wins[]`, 피클이 수치와 합산하지 않음). 공개 저장소이므로 이름·연락처·이메일·계정 식별자·댓글 원문은 넣지 않는다.
    - `daily`: 최근 7일 차트 — `date`(MM-DD), `cash`(현금성 적립), `points`(포인트 적립). 집계 안 된 날은 값을 `null`로 두면 막대 대신 "미집계"로 표시된다 (0으로 적으면 실제 0원 막대로 그려지니 구분할 것)
    - 항목을 추가하려면 같은 구조의 `{ ... }` 블록을 복사해 목록 안에 붙여넣고 쉼표 위치를 맞춘다.
 3. "Commit changes"로 저장하면 GitHub Pages가 자동으로 다시 배포한다 (보통 1~2분).

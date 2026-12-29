@@ -112,6 +112,7 @@ function renderEvents() {
     $('#ev-breakdown').innerHTML = '';
     $('#ev-recent').innerHTML = '';
     $('#ev-waiting').innerHTML = '<li><span class="muted">데이터 없음</span></li>';
+    if ($('#ev-other-card')) $('#ev-other-card').hidden = true;
     return;
   }
   $('#ev-updated').textContent = ev.updatedAt ? '기준: ' + ev.updatedAt : '';
@@ -125,6 +126,22 @@ function renderEvents() {
     `<span class="ev-owner${w.owner === '피클이' ? '' : ' ev-owner-other'}">${w.owner}</span></li>`).join('');
   $('#ev-breakdown').innerHTML = (ev.breakdown || []).map((b) =>
     `<li><span>${b.label}</span><span class="item-amt">${fmt(b.count)}${b.unit || '건'}</span></li>`).join('');
+  // 미영피클 담당분: 피클이 수치와 합산하지 않고 별도 섹션으로만 보여준다.
+  const other = ev.other;
+  const otherCard = $('#ev-other-card');
+  if (otherCard) {
+    otherCard.hidden = !other;
+    if (other) {
+      $('#ev-other-updated').textContent = other.updatedAt ? '기준: ' + other.updatedAt : '';
+      $('#ev-other-note').textContent = other.note || '';
+      $('#ev-other-summary').innerHTML = (other.summary || []).map((s) =>
+        `<li><span>${s.label}${s.note ? `<div class="item-sub">${s.note}</div>` : ''}</span>` +
+        `<span class="item-amt">${s.value == null ? '미집계' : fmt(s.value) + (s.unit || '건')}</span></li>`).join('');
+      $('#ev-other-wins').innerHTML = (other.wins || []).map((w) =>
+        `<li><span>${w.title}<div class="item-sub">${w.date || ''}${w.status ? ' · ' + w.status : ''}</div>` +
+        `<div class="item-sub">경품: ${w.prize}</div></span></li>`).join('');
+    }
+  }
   $('#ev-recent').innerHTML = (ev.recent || []).map((r) => {
     const term = [r.deadline, r.announce].filter(Boolean).join(' · ');
     return `<li><span>${r.org}<div class="item-sub">${r.date || ''} · ${r.type || ''}</div>` +
