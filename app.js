@@ -12,9 +12,26 @@ let tab = 'cash';
 let mainTab = 'ssalmeok';
 
 async function load() {
-  const res = await fetch('data.json', { cache: 'no-store' });
-  DATA = await res.json();
-  render();
+  try {
+    const res = await fetch('data.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !Array.isArray(data.cashItems) || !Array.isArray(data.pointItems)
+        || !Array.isArray(data.cacheItems) || !Array.isArray(data.daily)) {
+      throw new Error('data.json 형식이 올바르지 않습니다');
+    }
+    DATA = data;
+    render();
+  } catch (err) {
+    // Never leave a silently blank dashboard: tell the viewer data failed
+    // to load and that the numbers below are not current.
+    const banner = $('#load-error');
+    if (banner) {
+      banner.hidden = false;
+      banner.textContent = '⚠️ 데이터를 불러오지 못했습니다. 아래 숫자는 최신이 아닐 수 있으니 잠시 후 새로고침해 주세요. (data.json 로드 실패)';
+    }
+    $('#asof').textContent = '기준일 확인 불가 (데이터 로드 실패)';
+  }
 }
 
 function sum(items) { return items.reduce((a, i) => a + i.amount, 0); }
@@ -28,8 +45,10 @@ function channelIncome(ch) {
 }
 
 function render() {
+  // Single source for the 기준일: header and source line both read DATA.asOf,
+  // so they can never drift apart. Update asOf in data.json when editing data.
   $('#asof').textContent = '기준: ' + DATA.asOf;
-  $('#source').textContent = '출처: ' + DATA.source;
+  $('#source').textContent = '출처: ' + DATA.source + ' (기준: ' + DATA.asOf + ')';
   // 쌀먹 KPI: channel (유튜브/스마트스토어) amounts are NOT merged in.
   $('#kpi-bank').textContent = fmt(DATA.bankDeposit) + '원';
   $('#kpi-expense').textContent = fmt(DATA.expense || 0) + '원';
@@ -57,11 +76,17 @@ function renderChannel(id, selector) {
   const expense = channelExpense(ch);
   const net = income + expense;
   const metrics = (ch.metrics || []).map((m) =>
-    `<article class="card"><h2>${m.label}</h2><p class="big">${fmt(m.amount)}${m.unit || ''}</p>` +
-    `<p class="muted">${m.date}</p></article>`).join('');
-  const rows = [...(ch.incomeItems || []), ...(ch.expenseItems || [])].map((i) =>
-    `<li><span>${i.name}<div class="item-sub">${i.date}${i.note ? ' · ' + i.note : ''}</div></span>` +
-    `<span class="item-amt${i.amount < 0 ? ' neg' : ''}">${i.amount == null ? '금액 미확인' : fmt(i.amount) + '원'}</span></li>`).join('');
+    `<article class="card"><h2>${m.label}</h2><p class="big">${m.amount == null ? '미집계' : fmt(m.amount) + (m.unit || '')}</p>` +
+    `<p class="muted">${m.date || '일자 미확인 · 미집계'}${m.note ? ' · ' + m.note : ''}</p></article>`).join('');
+  const rows = [...(ch.incomeItems || []), ...(ch.expenseItems || [])].map((i) => {
+    // amount:null + infoAmount = known price (e.g. subscription fee) but
+    // payment itself unconfirmed: show as info only, never summed.
+    const amt = i.amount != null ? fmt(i.amount) + '원'
+      : i.infoAmount != null ? `${i.infoPeriod || ''} ${fmt(i.infoAmount)}원 · 결제 미확인`
+      : '금액 미확인';
+    return `<li><span>${i.name}<div class="item-sub">${i.date || '일자 미확인 · 미집계'}${i.note ? ' · ' + i.note : ''}</div></span>` +
+      `<span class="item-amt${i.amount < 0 ? ' neg' : ''}">${amt}</span></li>`;
+  }).join('');
   el.innerHTML =
     `<section class="card"><div class="row"><h2>${ch.name}</h2>` +
     `<span class="item-amt${net < 0 ? ' neg' : ''}">순액 ${fmt(net)}원</span></div>` +
@@ -115,11 +140,13 @@ document.querySelectorAll('[data-main-tab]').forEach((b) => b.addEventListener('
   showMainTab(b.dataset.mainTab);
 }));
 document.querySelectorAll('[data-chart]').forEach((b) => b.addEventListener('click', () => {
+  if (!DATA) return;
   chartUnit = b.dataset.chart;
   document.querySelectorAll('[data-chart]').forEach((x) => x.classList.toggle('active', x === b));
   renderChart();
 }));
 document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+  if (!DATA) return;
   tab = b.dataset.tab;
   document.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('active', x === b));
   renderItems();

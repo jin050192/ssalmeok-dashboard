@@ -12,6 +12,7 @@
     <h1>💰 쌀먹 대시보드</h1>
   </header>
   <p id="asof" class="muted"></p>
+  <p id="load-error" class="error-banner" role="alert" hidden></p>
 
   <nav class="tabs main-tabs" role="tablist" aria-label="채널 탭">
     <button type="button" data-main-tab="ssalmeok" class="tab active" role="tab" aria-selected="true">쌀먹</button>
@@ -23,7 +24,7 @@
     <section class="kpi-grid" aria-label="쌀먹 핵심 KPI">
       <article class="card"><h2>통장 실입금</h2><p id="kpi-bank" class="big">-</p><p class="muted">출금·정산 완료분만</p></article>
       <article class="card"><h2>쌀먹 지출</h2><p id="kpi-expense" class="big neg">-</p><p class="muted">채널 외 지출만 · 유튜브·스마트스토어 제외</p></article>
-      <article class="card"><h2>미정산 현금성</h2><p id="kpi-cash" class="big">-</p><p class="muted">원 단위 앱 잔액 합</p></article>
+      <article class="card"><h2>원 표시 앱 잔액</h2><p id="kpi-cash" class="big">-</p><p class="muted">원 단위 앱 잔액 합 · 통장 입금 아님</p></article>
       <article class="card"><h2>포인트</h2><p id="kpi-points" class="big">-</p><p class="muted">P 단위 합 (캐시와 분리)</p></article>
     </section>
 
