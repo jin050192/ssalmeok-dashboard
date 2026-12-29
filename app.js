@@ -1,7 +1,9 @@
 // Public dashboard (owner decision 2026-12-29): anyone can view.
 // Data lives in data.json next to this file. No secrets in either file.
 const $ = (s) => document.querySelector(s);
-const fmt = (n) => n.toLocaleString('ko-KR');
+const fmt = (n) => (Math.abs(n) > 0 && Math.abs(n) < 1
+  ? n.toLocaleString('ko-KR', { maximumFractionDigits: 6 })
+  : n.toLocaleString('ko-KR'));
 let DATA = null;
 let chartUnit = 'cash';
 let tab = 'cash';
@@ -58,9 +60,6 @@ function renderItems() {
     : `합계 ${fmt(sum(items))}${unit}${tab === 'points' && items.some((i) => i.approx) ? ' (약 포함)' : ''}`;
 }
 
-  DATA = null;
-  load();
-});
 document.querySelectorAll('[data-chart]').forEach((b) => b.addEventListener('click', () => {
   chartUnit = b.dataset.chart;
   document.querySelectorAll('[data-chart]').forEach((x) => x.classList.toggle('active', x === b));
