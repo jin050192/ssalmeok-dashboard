@@ -60,6 +60,7 @@ function render() {
   renderItems();
   renderChannel('youtube', '#channel-youtube');
   renderChannel('smartstore', '#channel-smartstore');
+  renderEvents();
   const muse = [...DATA.cashItems, ...DATA.pointItems, ...DATA.cacheItems].filter((i) => i.museCore);
   $('#muse-items').innerHTML = muse.map((i) =>
     `<li><span>${i.name}<div class="item-sub">${i.date} · ${i.owner}</div></span>` +
@@ -96,6 +97,46 @@ function renderChannel(id, selector) {
     `<p class="muted">수입 ${fmt(income)}원 · 지출 ${fmt(expense)}원</p></section>` +
     (metrics ? `<section class="kpi-grid" aria-label="${ch.name} 지표">${metrics}</section>` : '') +
     `<section class="card"><h2>수입·지출 내역</h2><ul class="items">${rows}</ul></section>`;
+}
+
+// 이벤트·퀴즈 탭: 응모·당첨 내역은 events 섹션만 읽는다. 당첨 경품은
+// 현금성 KPI와 합산하지 않고 목록으로만 보여준다.
+function renderEvents() {
+  const kpi = $('#ev-kpi');
+  if (!kpi) return;
+  const ev = DATA.events;
+  if (!ev) {
+    kpi.innerHTML = '<article class="card"><p class="muted">데이터 없음</p></article>';
+    $('#ev-updated').textContent = '';
+    $('#ev-wins').innerHTML = '';
+    $('#ev-breakdown').innerHTML = '';
+    $('#ev-recent').innerHTML = '';
+    $('#ev-waiting').innerHTML = '<li><span class="muted">데이터 없음</span></li>';
+    return;
+  }
+  $('#ev-updated').textContent = ev.updatedAt ? '기준: ' + ev.updatedAt : '';
+  kpi.innerHTML = (ev.metrics || []).map((m) =>
+    `<article class="card"><h2>${m.label}</h2>` +
+    `<p class="big">${m.value == null ? '미집계' : fmt(m.value) + (m.unit || '')}</p>` +
+    `<p class="muted">${m.note || ''}</p></article>`).join('');
+  $('#ev-wins').innerHTML = (ev.wins || []).map((w) =>
+    `<li><span>${w.title}<div class="item-sub">${w.date || ''} · ${w.org || ''}${w.status ? ' · ' + w.status : ''}</div>` +
+    `<div class="item-sub">경품: ${w.prize}</div></span>` +
+    `<span class="ev-owner${w.owner === '피클이' ? '' : ' ev-owner-other'}">${w.owner}</span></li>`).join('');
+  $('#ev-breakdown').innerHTML = (ev.breakdown || []).map((b) =>
+    `<li><span>${b.label}</span><span class="item-amt">${fmt(b.count)}${b.unit || '건'}</span></li>`).join('');
+  $('#ev-recent').innerHTML = (ev.recent || []).map((r) => {
+    const term = [r.deadline, r.announce].filter(Boolean).join(' · ');
+    return `<li><span>${r.org}<div class="item-sub">${r.date || ''} · ${r.type || ''}</div>` +
+      `<div class="item-sub">경품: ${r.prize}</div></span>` +
+      `<span class="ev-term">${term}</span></li>`;
+  }).join('');
+  const waiting = ev.waiting || {};
+  const upcoming = (waiting.upcoming || []).map((u) =>
+    `<li><span>${u.label || u.date}<div class="item-sub">${(u.items || []).join(' · ')}</div></span></li>`).join('');
+  const userCheck = (waiting.userCheck || []).length
+    ? `<li><span>문자·알림톡 확인 대상<div class="item-sub">${waiting.userCheck.join(' · ')}</div></span></li>` : '';
+  $('#ev-waiting').innerHTML = upcoming + userCheck || '<li><span class="muted">확인 예정 없음</span></li>';
 }
 
 function renderChart() {
@@ -138,7 +179,7 @@ function showMainTab(name) {
     b.classList.toggle('active', active);
     b.setAttribute('aria-selected', active ? 'true' : 'false');
   });
-  ['ssalmeok', 'youtube', 'smartstore'].forEach((id) => {
+  ['ssalmeok', 'youtube', 'smartstore', 'events'].forEach((id) => {
     const panel = $('#panel-' + id);
     if (panel) panel.hidden = id !== name;
   });

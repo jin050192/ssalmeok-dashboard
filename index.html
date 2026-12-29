@@ -18,6 +18,7 @@
     <button type="button" data-main-tab="ssalmeok" class="tab active" role="tab" aria-selected="true">쌀먹</button>
     <button type="button" data-main-tab="youtube" class="tab" role="tab" aria-selected="false">유튜브</button>
     <button type="button" data-main-tab="smartstore" class="tab" role="tab" aria-selected="false">스마트스토어</button>
+    <button type="button" data-main-tab="events" class="tab" role="tab" aria-selected="false">이벤트·퀴즈</button>
   </nav>
 
   <section id="panel-ssalmeok" class="panel" role="tabpanel" aria-label="쌀먹">
@@ -63,6 +64,33 @@
   <section id="panel-smartstore" class="panel" role="tabpanel" aria-label="스마트스토어" hidden>
     <div id="channel-smartstore"></div>
     <p class="muted">스마트스토어 매출·지출은 쌀먹 KPI와 합산하지 않습니다.</p>
+  </section>
+
+  <section id="panel-events" class="panel" role="tabpanel" aria-label="이벤트·퀴즈" hidden>
+    <section id="ev-kpi" class="kpi-grid" aria-label="이벤트·퀴즈 핵심 지표"></section>
+
+    <section class="card">
+      <div class="row"><h2>당첨 내역</h2><span id="ev-updated" class="muted"></span></div>
+      <ul id="ev-wins" class="items"></ul>
+    </section>
+
+    <section class="card">
+      <h2>현황 구성</h2>
+      <ul id="ev-breakdown" class="items"></ul>
+      <p class="muted">공모전·이벤트 현황판 상태 기준이며, 합계는 현황판 총 건수와 같습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>최근 응모 (12/28~12/29)</h2>
+      <ul id="ev-recent" class="items"></ul>
+    </section>
+
+    <section class="card">
+      <h2>발표 대기 · 확인 예정</h2>
+      <ul id="ev-waiting" class="items"></ul>
+    </section>
+
+    <p class="muted">이벤트·퀴즈 응모 내역은 공모전·이벤트 현황판 기준입니다. 당첨 경품은 현금성 KPI와 합산하지 않습니다.</p>
   </section>
 
   <p id="source" class="muted"></p>
