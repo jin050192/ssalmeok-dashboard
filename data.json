@@ -1,0 +1,214 @@
+{
+  "asOf": "2026-12-29 14:25 KST",
+  "bankDeposit": 0,
+  "cacheItems": [
+    {
+      "amount": 2735,
+      "date": "2026-12-29",
+      "museCore": true,
+      "name": "삼시세캐시",
+      "note": "뮤즈 담당",
+      "owner": "뮤즈",
+      "unit": "캐시"
+    },
+    {
+      "amount": 1516,
+      "date": "2026-12-28",
+      "museCore": true,
+      "name": "SuperWalk",
+      "note": "뮤즈 담당",
+      "owner": "뮤즈",
+      "unit": "캐시"
+    },
+    {
+      "amount": 0.001261,
+      "date": "2026-12-29",
+      "name": "금한돈",
+      "note": "",
+      "owner": "뮤즈",
+      "unit": "g"
+    },
+    {
+      "amount": 0.000746,
+      "date": "2026-12-29",
+      "name": "금캐기",
+      "note": "",
+      "owner": "뮤즈",
+      "unit": "g"
+    }
+  ],
+  "cashItems": [
+    {
+      "amount": 4969,
+      "date": "2026-12-28",
+      "name": "MultiPolls",
+      "note": "출금 가능",
+      "owner": "피클이"
+    },
+    {
+      "amount": 3075,
+      "date": "2026-12-28",
+      "name": "오베이",
+      "note": "2027-01-11 약관 시행 전 출금 권장",
+      "owner": "피클이"
+    },
+    {
+      "amount": 2179,
+      "date": "2026-12-29",
+      "name": "득템왕",
+      "note": "",
+      "owner": "피클이"
+    },
+    {
+      "amount": 2123,
+      "date": "2026-12-29",
+      "museCore": true,
+      "name": "하나머니",
+      "note": "뮤즈 담당",
+      "owner": "뮤즈"
+    },
+    {
+      "amount": 1257,
+      "date": "2026-12-29",
+      "name": "네이버페이 포인트",
+      "note": "",
+      "owner": "피클이"
+    },
+    {
+      "amount": 1246,
+      "date": "2026-12-29",
+      "name": "네이버 머니",
+      "note": "네이버페이 포인트와 별도",
+      "owner": "피클이"
+    },
+    {
+      "amount": 1120,
+      "date": "2026-12-29",
+      "name": "지마켓 스마일캐시",
+      "note": "",
+      "owner": "피클이"
+    },
+    {
+      "amount": 513,
+      "date": "2026-12-29",
+      "name": "허니머니",
+      "note": "",
+      "owner": "피클이"
+    },
+    {
+      "amount": 510,
+      "date": "2026-12-28",
+      "name": "패널파워",
+      "note": "",
+      "owner": "피클이"
+    },
+    {
+      "amount": 135,
+      "date": "2026-12-28",
+      "name": "AttaPoll",
+      "note": "출금 기준 미달",
+      "owner": "피클이"
+    }
+  ],
+  "daily": [
+    {
+      "cash": 2912,
+      "date": "12-23",
+      "points": 200
+    },
+    {
+      "cash": 837,
+      "date": "12-24",
+      "points": 1
+    },
+    {
+      "cash": 565,
+      "date": "12-25",
+      "points": 237
+    },
+    {
+      "cash": 100,
+      "date": "12-26",
+      "points": 1301
+    },
+    {
+      "cash": 0,
+      "date": "12-27",
+      "points": 159
+    },
+    {
+      "cash": 526,
+      "date": "12-28",
+      "points": 196
+    },
+    {
+      "cash": 121,
+      "date": "12-29",
+      "points": 25
+    }
+  ],
+  "expense": -14975,
+  "pointItems": [
+    {
+      "amount": 6905,
+      "date": "2026-12-29",
+      "name": "마이비",
+      "note": "꿀 276개 별도",
+      "owner": "피클이·뮤즈"
+    },
+    {
+      "amount": 2254,
+      "date": "2026-12-28",
+      "name": "Rakuten Insight",
+      "note": "",
+      "owner": "피클이"
+    },
+    {
+      "amount": 2066,
+      "date": "2026-12-28",
+      "name": "헤이폴",
+      "note": "",
+      "owner": "피클이"
+    },
+    {
+      "amount": 1901,
+      "approx": true,
+      "date": "2026-12-29",
+      "museCore": true,
+      "name": "OK Cashbag",
+      "note": "약 1,901P · 뮤즈 담당",
+      "owner": "뮤즈"
+    },
+    {
+      "amount": 1653,
+      "date": "2026-12-29",
+      "museCore": true,
+      "name": "교보 라플레이",
+      "note": "뮤즈 담당",
+      "owner": "뮤즈"
+    },
+    {
+      "amount": 1383,
+      "date": "2026-12-29",
+      "name": "빗썸",
+      "note": "",
+      "owner": "피클이"
+    },
+    {
+      "amount": 376,
+      "date": "2026-12-28",
+      "museCore": true,
+      "name": "에이헬스",
+      "note": "뮤즈 담당",
+      "owner": "뮤즈"
+    },
+    {
+      "amount": 168,
+      "date": "2026-12-28",
+      "name": "Prime Opinion",
+      "note": "",
+      "owner": "피클이"
+    }
+  ],
+  "source": "노션 '부업 수익 통합 대시보드' (기준일 2026-12-29 14:25 KST, 피클이 14:45 보고와 KPI 일치) — 중복·구값 16행 집계 제외"
+}

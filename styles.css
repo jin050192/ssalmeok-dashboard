@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f7f9; color: #16181d; }
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 1.4rem; margin: 8px 0; }
+h2 { font-size: 1rem; margin: 0 0 8px; }
+.muted { color: #6b7280; font-size: .85rem; }
+.error { color: #b91c1c; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; margin: 12px 0; }
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kpi-grid .card { margin: 0; }
+.big { font-size: 1.45rem; font-weight: 800; margin: 4px 0; word-break: keep-all; }
+.neg { color: #b91c1c; }
+.row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.tab { border: 1px solid #d1d5db; background: #fff; border-radius: 999px; padding: 7px 12px; font-size: .9rem; cursor: pointer; }
+.tab.active { background: #16181d; color: #fff; border-color: #16181d; }
+.chart { display: flex; align-items: flex-end; gap: 8px; height: 170px; padding-top: 22px; }
+.bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.bar-val { font-size: .68rem; color: #374151; white-space: nowrap; }
+.bar { width: 100%; max-width: 44px; background: #f59e0b; border-radius: 6px 6px 0 0; min-height: 2px; }
+.bar-label { font-size: .72rem; color: #6b7280; margin-top: 5px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f0f1f3; }
+.items li:last-child { border-bottom: 0; }
+.item-sub { color: #6b7280; font-size: .78rem; }
+.item-amt { font-weight: 700; white-space: nowrap; }
+.total { font-weight: 800; text-align: right; margin: 10px 0 0; }
+.login { padding-top: 18vh; }
+.login label { display: block; margin: 14px 0; }
+.login input { display: block; width: 100%; margin-top: 6px; padding: 12px; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 10px; }
+.login button, #logout-btn { padding: 10px 16px; border: 0; border-radius: 10px; background: #16181d; color: #fff; font-size: 1rem; cursor: pointer; }
+@media (min-width: 640px) { .big { font-size: 1.8rem; } }

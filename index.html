@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쌀먹 대시보드</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="dash-view">
+  <header>
+    <h1>💰 쌀먹 대시보드</h1>
+  </header>
+  <p id="asof" class="muted"></p>
+
+  <section class="kpi-grid" aria-label="핵심 KPI">
+    <article class="card"><h2>통장 실입금</h2><p id="kpi-bank" class="big">-</p><p class="muted">출금·정산 완료분만</p></article>
+    <article class="card"><h2>실제 지출</h2><p id="kpi-expense" class="big neg">-</p><p class="muted">이번 달</p></article>
+    <article class="card"><h2>미정산 현금성</h2><p id="kpi-cash" class="big">-</p><p class="muted">원 단위 앱 잔액 합</p></article>
+    <article class="card"><h2>포인트</h2><p id="kpi-points" class="big">-</p><p class="muted">P 단위 합 (캐시와 분리)</p></article>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>최근 7일 적립</h2>
+      <div class="tabs" role="tablist" aria-label="차트 단위">
+        <button type="button" data-chart="cash" class="tab active">현금성(원)</button>
+        <button type="button" data-chart="points" class="tab">포인트(P)</button>
+      </div>
+    </div>
+    <div id="chart" class="chart" aria-label="7일 막대 차트"></div>
+    <p class="muted">일별 적립은 누적 잔액에 이미 포함 — 더하지 마세요.</p>
+  </section>
+
+  <section class="card">
+    <div class="tabs" role="tablist" aria-label="단위별 잔액">
+      <button type="button" data-tab="cash" class="tab active">현금성(원)</button>
+      <button type="button" data-tab="points" class="tab">포인트(P)</button>
+      <button type="button" data-tab="cache" class="tab">캐시·금</button>
+    </div>
+    <ul id="items" class="items"></ul>
+    <p id="items-total" class="total"></p>
+  </section>
+
+  <section class="card">
+    <h2>뮤즈 담당 6개</h2>
+    <ul id="muse-items" class="items"></ul>
+  </section>
+
+  <p id="source" class="muted"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

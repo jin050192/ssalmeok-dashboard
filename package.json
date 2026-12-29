@@ -1,0 +1,1 @@
+{"description":"Public side-income dashboard (GitHub Pages).","name":"ssalmeok-dashboard","private":true,"scripts":{"verify":"node -e \"const d=require('./data.json');const s=a=>a.reduce((x,i)=>x+i.amount,0);console.log('cash',s(d.cashItems),'points',s(d.pointItems),'daily',d.daily.length)\""},"version":"0.2.0"}
