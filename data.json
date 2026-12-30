@@ -1,10 +1,10 @@
 {
-  "asOf": "2026-12-29 22:25 KST",
+  "asOf": "2026-12-30 11:05 KST",
   "bankDeposit": 0,
   "cacheItems": [
     {
-      "amount": 2735,
-      "date": "2026-12-29",
+      "amount": 2845,
+      "date": "2026-12-30",
       "museCore": true,
       "name": "삼시세캐시",
       "note": "뮤즈 담당",
@@ -21,16 +21,16 @@
       "unit": "캐시"
     },
     {
-      "amount": 0.001261,
-      "date": "2026-12-29",
+      "amount": 0.001379,
+      "date": "2026-12-30",
       "name": "금한돈",
       "note": "",
       "owner": "뮤즈",
       "unit": "g"
     },
     {
-      "amount": 0.000746,
-      "date": "2026-12-29",
+      "amount": 0.000827,
+      "date": "2026-12-30",
       "name": "금캐기",
       "note": "",
       "owner": "뮤즈",
@@ -53,15 +53,15 @@
       "owner": "피클이"
     },
     {
-      "amount": 2192,
-      "date": "2026-12-29",
+      "amount": 2206,
+      "date": "2026-12-30",
       "name": "득템왕",
       "note": "",
       "owner": "피클이"
     },
     {
-      "amount": 2123,
-      "date": "2026-12-29",
+      "amount": 2124,
+      "date": "2026-12-30",
       "museCore": true,
       "name": "하나머니",
       "note": "뮤즈 담당",
@@ -89,8 +89,8 @@
       "owner": "피클이"
     },
     {
-      "amount": 513,
-      "date": "2026-12-29",
+      "amount": 526,
+      "date": "2026-12-30",
       "name": "허니머니",
       "note": "",
       "owner": "피클이"
@@ -111,11 +111,6 @@
     }
   ],
   "daily": [
-    {
-      "cash": 2912,
-      "date": "12-23",
-      "points": 200
-    },
     {
       "cash": 837,
       "date": "12-24",
@@ -145,15 +140,20 @@
       "cash": 239,
       "date": "12-29",
       "points": 78
+    },
+    {
+      "cash": 21,
+      "date": "12-30",
+      "points": 69
     }
   ],
   "expense": 0,
   "pointItems": [
     {
-      "amount": 6905,
-      "date": "2026-12-29",
+      "amount": 7035,
+      "date": "2026-12-30",
       "name": "마이비",
-      "note": "꿀 276개 별도",
+      "note": "꿀 약 272개 별도",
       "owner": "피클이·뮤즈"
     },
     {
@@ -171,17 +171,17 @@
       "owner": "피클이"
     },
     {
-      "amount": 1901,
+      "amount": 1903,
       "approx": true,
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "museCore": true,
       "name": "OK Cashbag",
-      "note": "약 1,901P · 뮤즈 담당",
+      "note": "약 1,903P · 뮤즈 담당",
       "owner": "뮤즈"
     },
     {
-      "amount": 1653,
-      "date": "2026-12-29",
+      "amount": 1660,
+      "date": "2026-12-30",
       "museCore": true,
       "name": "교보 라플레이",
       "note": "뮤즈 담당",
