@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-31 11:05 KST",
+  "asOf": "2026-12-31 12:32 KST",
   "bankDeposit": 0,
   "cacheItems": [
     {
@@ -53,7 +53,7 @@
       "owner": "피클이"
     },
     {
-      "amount": 2223,
+      "amount": 2381,
       "date": "2026-12-31",
       "name": "득템왕",
       "note": "",
@@ -142,15 +142,15 @@
       "points": 230
     },
     {
-      "cash": 18,
+      "cash": 176,
       "date": "12-31",
-      "points": 20
+      "points": 362
     }
   ],
   "expense": 0,
   "pointItems": [
     {
-      "amount": 7129,
+      "amount": 7471,
       "date": "2026-12-31",
       "name": "마이비",
       "note": "꿀 약 296개 별도",
