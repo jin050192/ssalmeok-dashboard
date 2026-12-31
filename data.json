@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-31 21:20 KST",
+  "asOf": "2027-01-01 01:40 KST",
   "bankDeposit": 0,
   "cacheItems": [
     {
@@ -39,8 +39,8 @@
   ],
   "cashItems": [
     {
-      "amount": 4969,
-      "date": "2026-12-28",
+      "amount": 5426,
+      "date": "2027-01-01",
       "name": "MultiPolls",
       "note": "출금 가능",
       "owner": "피클이"
@@ -53,8 +53,8 @@
       "owner": "피클이"
     },
     {
-      "amount": 2381,
-      "date": "2026-12-31",
+      "amount": 2394,
+      "date": "2027-01-01",
       "name": "득템왕",
       "note": "",
       "owner": "피클이"
@@ -145,6 +145,11 @@
       "cash": 2760,
       "date": "12-31",
       "points": 1582
+    },
+    {
+      "date": "01-01",
+      "cash": 470,
+      "points": 58
     }
   ],
   "expense": 0,
@@ -157,8 +162,8 @@
       "owner": "피클이·뮤즈"
     },
     {
-      "amount": 2404,
-      "date": "2026-12-31",
+      "amount": 2454,
+      "date": "2027-01-01",
       "name": "Rakuten Insight",
       "note": "",
       "owner": "피클이"
@@ -202,8 +207,8 @@
       "owner": "뮤즈"
     },
     {
-      "amount": 177,
-      "date": "2026-12-31",
+      "amount": 185,
+      "date": "2027-01-01",
       "name": "Prime Opinion",
       "note": "",
       "owner": "피클이"
