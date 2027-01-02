@@ -1,36 +1,36 @@
 {
-  "asOf": "2027-01-02 21:10 KST",
-  "bankDeposit": 0,
+  "asOf": "2027-01-02 23:49 KST",
+  "bankDeposit": 3000,
   "cacheItems": [
     {
-      "amount": 321,
-      "date": "2027-01-01",
+      "amount": 743,
+      "date": "2027-01-02",
       "museCore": true,
       "name": "삼시세캐시",
-      "note": "뮤즈 담당 · 3,000 출금 반영 후 잔액",
+      "note": "뮤즈 담당 · 밤 루틴 보너스복권·룰렛 반영 · 실입금 3,000원은 bankDeposit 반영",
       "owner": "뮤즈",
       "unit": "캐시"
     },
     {
-      "amount": 1636,
-      "date": "2027-01-01",
+      "amount": 1637,
+      "date": "2027-01-02",
       "museCore": true,
       "name": "SuperWalk",
-      "note": "뮤즈 담당",
+      "note": "뮤즈 담당 · 응모권 920장",
       "owner": "뮤즈",
       "unit": "캐시"
     },
     {
-      "amount": 0.002111,
-      "date": "2027-01-01",
+      "amount": 0.002297,
+      "date": "2027-01-02",
       "name": "금한돈",
       "note": "",
       "owner": "뮤즈",
       "unit": "g"
     },
     {
-      "amount": 0.00129,
-      "date": "2027-01-01",
+      "amount": 0.001529,
+      "date": "2027-01-02",
       "name": "금캐기",
       "note": "",
       "owner": "뮤즈",
@@ -60,8 +60,8 @@
       "owner": "피클이"
     },
     {
-      "amount": 2126,
-      "date": "2027-01-01",
+      "amount": 2129,
+      "date": "2027-01-02",
       "museCore": true,
       "name": "하나머니",
       "note": "뮤즈 담당",
@@ -89,10 +89,10 @@
       "owner": "피클이"
     },
     {
-      "amount": 555,
+      "amount": 557,
       "date": "2027-01-02",
       "name": "허니머니",
-      "note": "뮤즈 오전 반영 · 꿀 0개",
+      "note": "꿀 0개 · 밤 루틴 꿀떨어져유 전환 반영",
       "owner": "피클이"
     },
     {
@@ -148,17 +148,17 @@
     },
     {
       "date": "01-02",
-      "cash": 59,
-      "points": 97
+      "cash": 379,
+      "points": 207
     }
   ],
   "expense": 0,
   "pointItems": [
     {
-      "amount": 7689,
+      "amount": 7779,
       "date": "2027-01-02",
       "name": "마이비",
-      "note": "뮤즈 오전 반영 · 꿀 약 98개 별도 · 피클이 20시 설문 9건 시도(탈락 6·자격종료 3), CPX 보너스 +10P",
+      "note": "꿀 94개 별도 · 밤 루틴 퀴즈 반영",
       "owner": "피클이·뮤즈"
     },
     {
@@ -176,8 +176,8 @@
       "owner": "피클이"
     },
     {
-      "amount": 1927,
-      "date": "2027-01-01",
+      "amount": 1938,
+      "date": "2027-01-02",
       "museCore": true,
       "name": "OK Cashbag",
       "note": "뮤즈 담당",
@@ -188,7 +188,7 @@
       "date": "2026-12-31",
       "museCore": true,
       "name": "교보 라플레이",
-      "note": "뮤즈 담당",
+      "note": "뮤즈 담당 · PIN 요구로 잔액 미확인",
       "owner": "뮤즈"
     },
     {
@@ -199,8 +199,8 @@
       "owner": "피클이"
     },
     {
-      "amount": 376,
-      "date": "2026-12-28",
+      "amount": 380,
+      "date": "2027-01-02",
       "museCore": true,
       "name": "에이헬스",
       "note": "뮤즈 담당",
